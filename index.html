@@ -5,14 +5,18 @@
     <title>Christmas audio vizualizer</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body style="background-color: rgb(9, 28, 68); margin: 40px;">
-    <audio id="audio" controls style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); border: 1px solid rgb(255, 0, 0);padding: 10px; background-color: black;"></audio>
+<body style="background-color: rgb(4, 15, 41); margin: 40px;">
+    <audio id="audio" controls style="position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); border: 1px solid rgb(255, 0, 0);padding: 10px; background-color: black;"></audio>
+    <h1 style="text-align: center; color: #c2c393; background-color: rgba(78, 72, 72, 0.341); border-radius: 50px;"> MY FIRST AUDIO VISUALIZER</h1>
 
     <div style="width: 200px; text-align: center; background-color: rgba(0, 0, 0, 0.542); display: inline-block; border-radius: 50px;border: 2px solid brown;">
         <input type="file" id="file" accept="audio/*" style=" vertical-align: middle; color: white; width: 105px;">
         <img src="santa.png" alt="santa" style="height: 50px; vertical-align: middle; margin-left: -25px; image-rendering: pixelated;">
     </div>
-     <canvas id="canvas" width="2500" height="1100" style="width: 100%; display: block; margin-top: 100px;background-color: black;border: 1px solid red;"></canvas>
+     <canvas id="canvas" width="1000" height="400" 
+     style="display: block; margin-top: 20px; margin-bottom: 20px; 
+     position: fixed; left: 50%; transform: translateX(-50%);
+      background-color: black;border: 1px solid red;"></canvas>
    
 
     
@@ -59,12 +63,12 @@
 
     for (let i = 0; i < data.length; i++) {
         ctx.fillStyle = `hsl(${i / data.length * 40 + 240}, 40%, 70%)`;
-        const height = (data[i] / 255) * 1152;
+        const height = (data[i] / 255) * 362;
 
         ctx.fillRect(
             i * barWidth,
             centerY - height / 2, // starts half above the center
-            barWidth - 2,
+            barWidth - 1,
             height                // extends half below the center
         );
     }
